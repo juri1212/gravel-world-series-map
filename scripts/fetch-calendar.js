@@ -17,12 +17,45 @@ const CAL_URL = 'https://ucigravelworldseries.com/en/calendar/'
 // Nominatim usage policy: identify the application and stay at max 1 request/second
 const USER_AGENT = 'gw-fetcher/1.1 (+https://github.com/juri1212/gravel-world-series-map)'
 const NOMINATIM_DELAY_MS = 1100
+// The calendar page has come back with no events once and worked again later, so retry before failing
+const CALENDAR_ATTEMPTS = 4
+const CALENDAR_RETRY_DELAY_MS = 30000
 
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
 async function fetchHtml(url) {
     const res = await axios.get(url, { timeout: 15000, headers: { 'User-Agent': USER_AGENT } })
     return res.data
+}
+
+function describePage(html) {
+    const $ = load(html)
+    const title = $('title').first().text().trim()
+    return `${String(html).length} bytes, title "${title}", ` +
+        `${$('.glz-eventscalendar-tiles').length} calendar widgets, ${$('.glz-event').length} event tiles`
+}
+
+async function fetchEvents() {
+    for (let attempt = 1; ; attempt++) {
+        // Retries add a throwaway query param so the CDN can't hand back the same cached copy
+        const url = attempt === 1 ? CAL_URL : `${CAL_URL}?nocache=${Date.now()}`
+        let problem
+        try {
+            const html = await fetchHtml(url)
+            const events = parseEvents(html)
+            if (events.length) return events
+            problem = `no events parsed (${describePage(html)})`
+        } catch (e) {
+            problem = `request failed (${e.response?.status || e.code || e.message})`
+        }
+        if (attempt >= CALENDAR_ATTEMPTS) {
+            throw new Error(`Calendar fetch failed after ${attempt} attempts: ${problem}` +
+                ' — the calendar page structure may have changed')
+        }
+        const delay = CALENDAR_RETRY_DELAY_MS * attempt
+        console.warn(`Attempt ${attempt}/${CALENDAR_ATTEMPTS}: ${problem}; retrying in ${delay / 1000}s`)
+        await sleep(delay)
+    }
 }
 
 function parseEvents(html) {
@@ -142,9 +175,7 @@ async function geocode(ev) {
 
 async function main() {
     console.log('Fetching calendar...')
-    const html = await fetchHtml(CAL_URL)
-    const events = parseEvents(html)
-    if (!events.length) throw new Error('No events parsed — calendar page structure may have changed')
+    const events = await fetchEvents()
 
     const previous = loadPreviousCoords()
     console.log(`Found ${events.length} events (${previous.size} known locations), geocoding...`)
