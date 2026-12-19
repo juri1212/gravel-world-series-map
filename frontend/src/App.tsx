@@ -2,14 +2,17 @@ import { useEffect, useState } from 'react'
 import MapView from './components/MapView'
 import EventList from './components/EventList'
 import Header from './components/Header'
+import CountryFilter from './components/CountryFilter'
 import { CloseIcon, ExternalIcon, PinIcon, TrophyIcon } from './components/Icons'
-import { isPast, isSpecialRace, parseRepresentativeDate, seasonOf, sortByDate, type RaceEvent } from './lib/events'
+import { countryOf, isPast, isSpecialRace, parseRepresentativeDate, seasonOf, sortByDate, type RaceEvent } from './lib/events'
+import { countryOptions } from './lib/countries'
 import { useMediaQuery } from './lib/useMediaQuery'
 
 function App() {
   const [events, setEvents] = useState<RaceEvent[]>([])
   const [loading, setLoading] = useState(true)
   const [year, setYear] = useState<string>('all')
+  const [countries, setCountries] = useState<string[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [listOpen, setListOpen] = useState<boolean>(false)
   const isMobile = useMediaQuery('(max-width: 720px)')
@@ -50,7 +53,12 @@ function App() {
 
   const years = Array.from(new Set(events.map(seasonOf).filter(Boolean) as string[])).sort((a, b) => Number(b) - Number(a))
 
-  const filteredEvents = sortByDate(year === 'all' ? events : events.filter(e => seasonOf(e) === year))
+  const seasonEvents = year === 'all' ? events : events.filter(e => seasonOf(e) === year)
+  // counts in the country picker follow the season, so they match what selecting a country will show
+  const countryChoices = countryOptions(seasonEvents, countries)
+  const filteredEvents = sortByDate(countries.length
+    ? seasonEvents.filter(e => countries.includes(countryOf(e) ?? ''))
+    : seasonEvents)
   const upcomingCount = filteredEvents.filter(e => !isPast(e)).length
 
   const selected = selectedId ? events.find(e => e.id === selectedId) : undefined
@@ -80,13 +88,16 @@ function App() {
                 </button>
               ))}
             </div>
-            {!loading && (
-              <p className="panel-summary">
-                <strong>{filteredEvents.length}</strong> races
-                <span className="dot-sep" aria-hidden>·</span>
-                <strong>{upcomingCount}</strong> upcoming
-              </p>
-            )}
+            <div className="filter-bar">
+              <CountryFilter options={countryChoices} selected={countries} onChange={setCountries} />
+              {!loading && (
+                <p className="panel-summary">
+                  <strong>{filteredEvents.length}</strong> races
+                  <span className="dot-sep" aria-hidden>·</span>
+                  <strong>{upcomingCount}</strong> upcoming
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="panel-scroll">

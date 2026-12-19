@@ -109,11 +109,18 @@ function FitBounds({ bounds, isMobile }: { bounds: [number, number][], isMobile:
         // container size may have changed after layout (sidebar, header)
         map.invalidateSize()
         if (!points.length) return
-        map.fitBounds(points, {
+        const fit = () => map.fitBounds(points, {
             paddingTopLeft: isMobile ? [32, 110] : [PANEL_PADDING, 48],
             paddingBottomRight: [48, 48],
             maxZoom: 8,
         })
+        // Leaflet silently drops a new view while a zoom animation runs, which ticking
+        // several countries in quick succession triggers; refit once it has finished
+        if ((map as unknown as { _animatingZoom?: boolean })._animatingZoom) {
+            map.once('zoomend', fit)
+            return () => { map.off('zoomend', fit) }
+        }
+        fit()
     }, [map, key, isMobile])
     return null
 }

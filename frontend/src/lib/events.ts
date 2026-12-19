@@ -69,6 +69,12 @@ export function seasonOf(ev: RaceEvent): string | null {
   return m ? m[0] : null
 }
 
+// ISO country code, e.g. "Leuven, BE" -> "BE" (the fetcher appends it to the city)
+export function countryOf(ev: RaceEvent): string | null {
+  const code = ev.locationText?.split(',').pop()?.trim()
+  return code && /^[A-Z]{2}$/.test(code) ? code : null
+}
+
 export type DateBadge = { day: string, month: string, weekday?: string } | null
 
 // Compact calendar-tile parts, e.g. "Saturday 05 Sep 2026 - 06 Sep 2026" -> { day: '5–6', month: 'Sep' }
