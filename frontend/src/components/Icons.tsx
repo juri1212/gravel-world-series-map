@@ -67,3 +67,7 @@ export const HomeIcon = (p: IconProps) => (
 export const LocateIcon = (p: IconProps) => (
   <Svg {...p}><path d="M2 12h3" /><path d="M19 12h3" /><path d="M12 2v3" /><path d="M12 19v3" /><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="3" /></Svg>
 )
+
+export const PencilIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5Z" /><path d="m15 5 4 4" /></Svg>
+)

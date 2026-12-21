@@ -18,10 +18,12 @@ function markerIcon(special: boolean, selected: boolean, past: boolean) {
     })
 }
 
-// Same house as HomeIcon, inlined because divIcon takes an HTML string
+// Same house as HomeIcon, inlined because divIcon and Leaflet controls take HTML strings
+const HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
+
 const homeIcon = L.divIcon({
     className: 'home-marker-wrap',
-    html: '<span class="home-marker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>',
+    html: `<span class="home-marker">${HOME_SVG}</span>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     tooltipAnchor: [0, -16],
@@ -34,6 +36,10 @@ const TILES = {
 
 // Keep fitted markers clear of the floating panel (desktop) or header (mobile)
 const PANEL_PADDING = 420
+const viewPadding = (isMobile: boolean) => ({
+    paddingTopLeft: (isMobile ? [32, 110] : [PANEL_PADDING, 48]) as [number, number],
+    paddingBottomRight: [48, 48] as [number, number],
+})
 
 type Props = {
     events: RaceEvent[]
@@ -63,6 +69,8 @@ export default function MapView({ events, home = null, selectedId = null, onSele
                 maxZoom={16}
             />
             <ZoomControl position="bottomright" />
+            {/* after ZoomControl, so Leaflet stacks it above the zoom buttons */}
+            {home && <HomeControl lat={home.lat} lon={home.lon} name={home.name} isMobile={isMobile} />}
             {home && (
                 <Marker position={[home.lat, home.lon]} icon={homeIcon} zIndexOffset={800} keyboard={false}>
                     <Tooltip direction="top" className="home-tooltip">{home.name}</Tooltip>
@@ -138,11 +146,7 @@ function FitBounds({ bounds, isMobile }: { bounds: [number, number][], isMobile:
         // container size may have changed after layout (sidebar, header)
         map.invalidateSize()
         if (!points.length) return
-        const fit = () => map.fitBounds(points, {
-            paddingTopLeft: isMobile ? [32, 110] : [PANEL_PADDING, 48],
-            paddingBottomRight: [48, 48],
-            maxZoom: 8,
-        })
+        const fit = () => map.fitBounds(points, { ...viewPadding(isMobile), maxZoom: 8 })
         // Leaflet silently drops a new view while a zoom animation runs, which ticking
         // several countries in quick succession triggers; refit once it has finished
         if ((map as unknown as { _animatingZoom?: boolean })._animatingZoom) {
@@ -169,5 +173,37 @@ function MapSelectionHandler({ markersRef, selectedId, isMobile }: { markersRef:
             maybe.openPopup?.()
         }
     }, [selectedId, markersRef, map, isMobile])
+    return null
+}
+
+// Map button that flies back to the hometown, centred in the part of the map the panel leaves visible
+function HomeControl({ lat, lon, name, isMobile }: { lat: number, lon: number, name: string, isMobile: boolean }) {
+    const map = useMap()
+    useEffect(() => {
+        const control = new L.Control({ position: 'bottomright' })
+        control.onAdd = () => {
+            const bar = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-home')
+            const btn = L.DomUtil.create('a', '', bar)
+            btn.href = '#'
+            btn.setAttribute('role', 'button')
+            btn.title = `Back to ${name}`
+            btn.setAttribute('aria-label', `Show hometown ${name} on the map`)
+            btn.innerHTML = HOME_SVG
+            L.DomEvent.disableClickPropagation(bar)
+            L.DomEvent.on(btn, 'click', e => {
+                L.DomEvent.preventDefault(e)
+                const here = L.latLng(lat, lon)
+                // a zero-size bounds zooms to maxZoom, so this keeps the zoom unless zoomed far out
+                map.flyToBounds(L.latLngBounds(here, here), {
+                    ...viewPadding(isMobile),
+                    maxZoom: Math.max(map.getZoom(), 7),
+                    duration: 0.8,
+                })
+            })
+            return bar
+        }
+        control.addTo(map)
+        return () => { control.remove() }
+    }, [map, lat, lon, name, isMobile])
     return null
 }
