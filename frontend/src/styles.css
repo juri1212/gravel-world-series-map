@@ -583,6 +583,50 @@ a {
     font-weight: 600;
 }
 
+.home-current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 10px 10px;
+    padding: 8px 6px 8px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.home-current > .icon {
+    flex: none;
+    color: var(--accent);
+}
+
+.home-current-text {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+}
+
+.home-current-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.home-current-detail {
+    font-size: 0.75rem;
+    color: var(--text-2);
+}
+
+.home-current .icon-btn {
+    flex: none;
+    font-size: 0.9375rem;
+}
+
+.home-current .icon-btn:hover {
+    background: var(--surface-solid);
+}
+
 .home-popover .filter-search {
     padding-right: 4px;
 }
@@ -1159,6 +1203,22 @@ a {
 
 .leaflet-bottom.leaflet-right .leaflet-control-zoom {
     margin: 0 16px 8px 0;
+}
+
+.leaflet-bottom.leaflet-right .leaflet-control-home {
+    margin: 0 16px 8px 0;
+}
+
+.leaflet-touch .leaflet-bar.leaflet-control-home a,
+.leaflet-bar.leaflet-control-home a {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+}
+
+.leaflet-control-home svg {
+    width: 18px;
+    height: 18px;
 }
 
 .leaflet-control-attribution {
