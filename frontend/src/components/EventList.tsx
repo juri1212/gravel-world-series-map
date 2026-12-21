@@ -1,16 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { dateBadge, isPast, isSpecialRace, monthLabel, type RaceEvent } from '../lib/events'
+import { distanceFrom, formatDistance, type Place } from '../lib/geo'
 import { ExternalIcon, PinIcon, PinOffIcon, TrophyIcon } from './Icons'
 
 type Props = {
     events: RaceEvent[]
+    home?: Place | null
     onSelect: (id: string) => void
     selectedId?: string | null
     nextId?: string | null
     loading?: boolean
 }
 
-export default function EventList({ events, onSelect, selectedId = null, nextId = null, loading = false }: Props) {
+export default function EventList({ events, home = null, onSelect, selectedId = null, nextId = null, loading = false }: Props) {
     const itemRefs = useRef<Record<string, HTMLLIElement | null>>({})
     const orderKey = events.map(e => e.id).join()
 
@@ -60,6 +62,7 @@ export default function EventList({ events, onSelect, selectedId = null, nextId 
                             const special = isSpecialRace(ev.name)
                             const badge = dateBadge(ev.date)
                             const hasCoords = !!(ev.lat && ev.lon)
+                            const distance = distanceFrom(home, ev)
                             const cls = ['event',
                                 special && 'is-special',
                                 selectedId === ev.id && 'is-selected',
@@ -92,6 +95,12 @@ export default function EventList({ events, onSelect, selectedId = null, nextId 
                                             <span className="event-sub">
                                                 {hasCoords ? <PinIcon /> : <PinOffIcon />}
                                                 <span>{ev.locationText || 'Location unknown'}</span>
+                                                {distance !== null && (
+                                                    <span className="event-distance" title={`Distance from ${home?.name} as the crow flies`}>
+                                                        <span aria-hidden>·</span> {formatDistance(distance)}
+                                                        <span className="sr-only"> from home</span>
+                                                    </span>
+                                                )}
                                                 <span className="sr-only">, {ev.date}</span>
                                             </span>
                                         </span>

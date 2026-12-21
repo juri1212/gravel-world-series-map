@@ -1,8 +1,9 @@
-import { MapContainer, TileLayer, Marker, Popup, ZoomControl, useMap } from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, Polyline, Popup, Tooltip, ZoomControl, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef } from 'react'
 import { isPast, isSpecialRace, type RaceEvent } from '../lib/events'
+import { distanceKm, formatDistance, type Place } from '../lib/geo'
 import { ExternalIcon } from './Icons'
 
 // Pure-CSS pins (styled in styles.css) so they follow the theme and selection state
@@ -17,6 +18,15 @@ function markerIcon(special: boolean, selected: boolean, past: boolean) {
     })
 }
 
+// Same house as HomeIcon, inlined because divIcon takes an HTML string
+const homeIcon = L.divIcon({
+    className: 'home-marker-wrap',
+    html: '<span class="home-marker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>',
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    tooltipAnchor: [0, -16],
+})
+
 const TILES = {
     light: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     dark: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
@@ -27,13 +37,14 @@ const PANEL_PADDING = 420
 
 type Props = {
     events: RaceEvent[]
+    home?: Place | null
     selectedId?: string | null
     onSelect?: (id: string | null) => void
     isMobile?: boolean
     isDark?: boolean
 }
 
-export default function MapView({ events, selectedId = null, onSelect, isMobile = false, isDark = false }: Props) {
+export default function MapView({ events, home = null, selectedId = null, onSelect, isMobile = false, isDark = false }: Props) {
     const defaultCenter: [number, number] = [48.8566, 2.3522] // Europe center
 
     const bounds: [number, number][] = events
@@ -41,6 +52,7 @@ export default function MapView({ events, selectedId = null, onSelect, isMobile 
         .map(e => [e.lat!, e.lon!] as [number, number])
     // refs to marker instances by id
     const markerRefs = useRef<Record<string, L.Marker | null>>({})
+    const selected = selectedId ? events.find(e => e.id === selectedId) : undefined
 
     return (
         <MapContainer center={defaultCenter} zoom={4} zoomControl={false} worldCopyJump style={{ height: '100%', width: '100%' }}>
@@ -51,6 +63,20 @@ export default function MapView({ events, selectedId = null, onSelect, isMobile 
                 maxZoom={16}
             />
             <ZoomControl position="bottomright" />
+            {home && (
+                <Marker position={[home.lat, home.lon]} icon={homeIcon} zIndexOffset={800} keyboard={false}>
+                    <Tooltip direction="top" className="home-tooltip">{home.name}</Tooltip>
+                </Marker>
+            )}
+            {/* straight line on the map; the distance itself is the great-circle one */}
+            {home && selected?.lat && selected.lon && (
+                <Polyline
+                    positions={[[home.lat, home.lon], [selected.lat, selected.lon]]}
+                    // className only applies at creation, so it can't go through pathOptions
+                    className="home-route"
+                    interactive={false}
+                />
+            )}
             {events.map(ev => ev.lat && ev.lon ? (
                 <Marker
                     key={ev.id}
@@ -85,6 +111,9 @@ export default function MapView({ events, selectedId = null, onSelect, isMobile 
                         <div className="map-popup-title">{ev.name}</div>
                         <div className="map-popup-meta">{ev.date}</div>
                         {ev.locationText && <div className="map-popup-meta">{ev.locationText}</div>}
+                        {home && ev.lat && ev.lon && (
+                            <div className="map-popup-meta">{formatDistance(distanceKm(home, { lat: ev.lat, lon: ev.lon }))} from {home.name}</div>
+                        )}
                         {ev.link && (
                             <a className="map-popup-link" href={ev.link} target="_blank" rel="noopener noreferrer">
                                 Event page <ExternalIcon />

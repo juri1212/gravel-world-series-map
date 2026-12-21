@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { countryFlag, type CountryOption } from '../lib/countries'
 import { useMediaQuery } from '../lib/useMediaQuery'
+import { usePopoverDismiss } from '../lib/usePopoverDismiss'
 import { ChevronDownIcon, CloseIcon, GlobeIcon, SearchIcon } from './Icons'
 
 type Props = {
@@ -22,23 +23,9 @@ export default function CountryFilter({ options, selected, onChange }: Props) {
     // on touch devices focusing the search would pop up the keyboard before anyone asked for it
     const finePointer = useMediaQuery('(pointer: fine)')
 
+    usePopoverDismiss(open, rootRef, triggerRef, setOpen)
     useEffect(() => {
-        if (!open) return
-        if (finePointer) searchRef.current?.focus()
-        const onPointerDown = (e: PointerEvent) => {
-            if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
-        }
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key !== 'Escape') return
-            setOpen(false)
-            triggerRef.current?.focus()
-        }
-        document.addEventListener('pointerdown', onPointerDown)
-        document.addEventListener('keydown', onKeyDown)
-        return () => {
-            document.removeEventListener('pointerdown', onPointerDown)
-            document.removeEventListener('keydown', onKeyDown)
-        }
+        if (open && finePointer) searchRef.current?.focus()
     }, [open, finePointer])
 
     const close = () => {

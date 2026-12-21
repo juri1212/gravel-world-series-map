@@ -3,16 +3,22 @@ import MapView from './components/MapView'
 import EventList from './components/EventList'
 import Header from './components/Header'
 import CountryFilter from './components/CountryFilter'
-import { CloseIcon, ExternalIcon, PinIcon, TrophyIcon } from './components/Icons'
+import HomeFilter from './components/HomeFilter'
+import { CloseIcon, ExternalIcon, HomeIcon, PinIcon, TrophyIcon } from './components/Icons'
 import { countryOf, isPast, isSpecialRace, parseRepresentativeDate, seasonOf, sortByDate, type RaceEvent } from './lib/events'
 import { countryOptions } from './lib/countries'
+import { distanceFrom, formatDistance, isPlaceOrNull, type Place } from './lib/geo'
+import { isCountryCodes, isStringOrNull, usePersistentState } from './lib/storage'
 import { useMediaQuery } from './lib/useMediaQuery'
 
 function App() {
   const [events, setEvents] = useState<RaceEvent[]>([])
   const [loading, setLoading] = useState(true)
-  const [year, setYear] = useState<string>('all')
-  const [countries, setCountries] = useState<string[]>([])
+  // filters and hometown are remembered across reloads and visits
+  // null season = not picked yet: follow the season of the next upcoming race
+  const [storedYear, setYear] = usePersistentState<string | null>('season', null, isStringOrNull)
+  const [countries, setCountries] = usePersistentState<string[]>('countries', [], isCountryCodes)
+  const [home, setHome] = usePersistentState<Place | null>('home', null, isPlaceOrNull)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [listOpen, setListOpen] = useState<boolean>(false)
   const isMobile = useMediaQuery('(max-width: 720px)')
@@ -44,14 +50,11 @@ function App() {
     .sort((a, b) => (a.d!.getTime() - b.d!.getTime()))
   const nextId = upcoming.length ? upcoming[0].e.id : null
 
-  // When events load, preselect the season that contains the next upcoming race (if any)
-  useEffect(() => {
-    const next = events.find(e => e.id === nextId)
-    const y = next && seasonOf(next)
-    if (y) setYear(y)
-  }, [events, nextId])
-
   const years = Array.from(new Set(events.map(seasonOf).filter(Boolean) as string[])).sort((a, b) => Number(b) - Number(a))
+
+  // Until a season is picked (or if the saved one is no longer listed), show the season of the next race
+  const nextSeason = upcoming.length ? seasonOf(upcoming[0].e) : null
+  const year = storedYear === 'all' || (storedYear && years.includes(storedYear)) ? storedYear : (nextSeason ?? 'all')
 
   const seasonEvents = year === 'all' ? events : events.filter(e => seasonOf(e) === year)
   // counts in the country picker follow the season, so they match what selecting a country will show
@@ -62,11 +65,12 @@ function App() {
   const upcomingCount = filteredEvents.filter(e => !isPast(e)).length
 
   const selected = selectedId ? events.find(e => e.id === selectedId) : undefined
+  const selectedDistance = selected ? distanceFrom(home, selected) : null
 
   return (
     <div className="app">
       <main className="map-layer">
-        <MapView events={filteredEvents} selectedId={selectedId} onSelect={setSelectedId} isMobile={isMobile} isDark={isDark} />
+        <MapView events={filteredEvents} home={home} selectedId={selectedId} onSelect={setSelectedId} isMobile={isMobile} isDark={isDark} />
       </main>
 
       <aside className={`panel${listOpen ? ' is-open' : ''}`}>
@@ -89,7 +93,10 @@ function App() {
               ))}
             </div>
             <div className="filter-bar">
-              <CountryFilter options={countryChoices} selected={countries} onChange={setCountries} />
+              <div className="filter-group">
+                <CountryFilter options={countryChoices} selected={countries} onChange={setCountries} />
+                <HomeFilter home={home} onChange={setHome} />
+              </div>
               {!loading && (
                 <p className="panel-summary">
                   <strong>{filteredEvents.length}</strong> races
@@ -103,6 +110,7 @@ function App() {
           <div className="panel-scroll">
             <EventList
               events={filteredEvents}
+              home={home}
               loading={loading}
               selectedId={selectedId}
               nextId={nextId}
@@ -122,6 +130,9 @@ function App() {
             <div className="selected-card-name">{selected.name}</div>
             <div className="selected-card-date">{selected.date}</div>
             {selected.locationText && <div className="event-sub"><PinIcon /><span>{selected.locationText}</span></div>}
+            {home && selectedDistance !== null && (
+              <div className="event-sub"><HomeIcon /><span>{formatDistance(selectedDistance)} from {home.name}</span></div>
+            )}
           </div>
           <div className="selected-card-actions">
             <button type="button" className="icon-btn" onClick={() => setSelectedId(null)} aria-label="Close">
