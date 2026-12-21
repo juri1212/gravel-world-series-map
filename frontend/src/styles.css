@@ -295,6 +295,8 @@ a {
 
 /* ---------- Country filter ---------- */
 .filter-bar {
+    /* popovers anchor here, so one opened from the right-hand button still fits the panel */
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -309,12 +311,23 @@ a {
     white-space: nowrap;
 }
 
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
 .country-filter {
-    position: relative;
     display: flex;
     align-items: center;
     gap: 2px;
     min-width: 0;
+}
+
+.home-filter {
+    flex: none;
+    display: flex;
 }
 
 .filter-trigger {
@@ -344,6 +357,16 @@ a {
 .filter-trigger .icon {
     font-size: 0.875rem;
     color: var(--text-3);
+}
+
+.filter-trigger--icon {
+    justify-content: center;
+    width: 32px;
+    padding: 0;
+}
+
+.filter-trigger--icon .icon {
+    font-size: 1rem;
 }
 
 .filter-trigger.is-active {
@@ -539,6 +562,115 @@ a {
     border-top: 1px solid var(--border);
 }
 
+/* ---------- Hometown ---------- */
+.home-intro {
+    padding: 12px 14px 2px;
+}
+
+.home-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.home-hint {
+    font-size: 0.8125rem;
+    color: var(--text-2);
+    line-height: 1.4;
+}
+
+.home-hint strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.home-popover .filter-search {
+    padding-right: 4px;
+}
+
+.btn-text.btn-xs {
+    flex: none;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 0.75rem;
+}
+
+.home-result {
+    width: 100%;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.home-result > .icon {
+    margin-top: 3px;
+    color: var(--text-3);
+}
+
+.home-result-text {
+    display: grid;
+    min-width: 0;
+}
+
+.home-result-name {
+    font-weight: 600;
+}
+
+.home-result-detail {
+    font-size: 0.75rem;
+    color: var(--text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.home-locate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 6px 8px;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
+    transition: background-color 150ms var(--ease);
+}
+
+.home-locate:hover:not(:disabled) {
+    background: var(--accent-soft);
+}
+
+.home-locate:disabled {
+    cursor: default;
+    color: var(--text-2);
+}
+
+.home-error {
+    margin: -4px 14px 10px;
+    font-size: 0.8125rem;
+    color: var(--accent);
+}
+
+.spinner {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin: 0 6px;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+}
+
+.home-locate .spinner {
+    margin: 0 1px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 /* ---------- Event list ---------- */
 .event-group {
     padding-top: 12px;
@@ -682,6 +814,12 @@ a {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.event-sub > .event-distance {
+    flex: none;
+    overflow: visible;
+    font-variant-numeric: tabular-nums;
 }
 
 .event-sub .icon {
@@ -893,6 +1031,53 @@ a {
     50% {
         box-shadow: 0 0 0 10px transparent, 0 2px 6px rgba(0, 0, 0, 0.35);
     }
+}
+
+.home-marker-wrap {
+    background: none;
+    border: 0;
+}
+
+.home-marker {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--surface-solid);
+    border: 2.5px solid var(--surface-solid);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.home-marker svg {
+    width: 15px;
+    height: 15px;
+}
+
+.leaflet-container .home-tooltip {
+    padding: 4px 8px;
+    background: var(--surface-solid);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow-pop);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.leaflet-container .home-tooltip::before {
+    display: none;
+}
+
+.leaflet-interactive.home-route,
+.home-route {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 2 7;
+    stroke-linecap: round;
+    stroke-opacity: 0.85;
+    fill: none;
 }
 
 .leaflet-popup-content-wrapper {
