@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T08:00:49.419Z",
+  "fetchedAt": "2026-12-22T08:07:22.085Z",
   "events": [
     {
       "id": "2027-legacy-gravel-2026",
@@ -334,10 +334,10 @@
       "season": "2027",
       "name": "The Majestics Gravel",
       "date": "Sunday 11 Jul 2027",
-      "locationText": "Villars, CH",
+      "locationText": "Villars-sur-Ollon, CH",
       "link": "https://ucigravelworldseries.com/en/villars/",
-      "lat": 46.791321,
-      "lon": 7.1161892
+      "lat": 46.2977636,
+      "lon": 7.055331
     },
     {
       "id": "2027-bolquere",
@@ -398,12 +398,12 @@
       "lon": 23.1524528
     },
     {
-      "id": "2027-gravel",
+      "id": "2027-haute-savoie-2027",
       "season": "2027",
       "name": "UCI Gravel World Championships 2027",
       "date": "Thursday 26 Aug 2027 - 27 Aug 2027",
       "locationText": "Chätel, Haute Savoie, FR",
-      "link": "https://www.hautesavoie2027.com/en/discipline/gravel",
+      "link": "https://ucigravelworldseries.com/en/haute-savoie-2027/",
       "lat": 46.2671987,
       "lon": 6.8412678
     },
