@@ -1,9 +1,8 @@
 {
-  "fetchedAt": "2026-12-22T08:07:22.085Z",
+  "fetchedAt": "2026-12-23T07:59:00.722Z",
   "events": [
     {
-      "id": "2027-legacy-gravel-2026",
-      "season": "2027",
+      "id": "x-legacy-gravel-2026",
       "name": "Leuven Legacy Gravel",
       "date": "Sunday 18 Oct 2026",
       "locationText": "Leuven, BE",
@@ -12,8 +11,7 @@
       "lon": 4.7011675
     },
     {
-      "id": "2027-seymour",
-      "season": "2027",
+      "id": "x-seymour",
       "name": "Gravelista",
       "date": "Sunday 25 Oct 2026",
       "locationText": "Seymour, AU",
@@ -22,8 +20,7 @@
       "lon": 145.1362432
     },
     {
-      "id": "2027-ourique-2026",
-      "season": "2027",
+      "id": "x-ourique-2026",
       "name": "Alentejo Gravel",
       "date": "Sunday 25 Oct 2026",
       "locationText": "Ourique, PT",
@@ -32,8 +29,7 @@
       "lon": -8.2237262
     },
     {
-      "id": "2027-dustman-2026",
-      "season": "2027",
+      "id": "x-dustman-2026",
       "name": "Dustman",
       "date": "Saturday 14 Nov 2026",
       "locationText": "Kanchanaburi, TH",
@@ -42,8 +38,7 @@
       "lon": 99.2676727
     },
     {
-      "id": "2027-marathon",
-      "season": "2027",
+      "id": "x-marathon",
       "name": "The Gravel of Marathon",
       "date": "Sunday 15 Nov 2026",
       "locationText": "Marathon (Attica), GR",
@@ -52,8 +47,7 @@
       "lon": 23.9616545
     },
     {
-      "id": "2027-castellon",
-      "season": "2027",
+      "id": "x-castellon",
       "name": "Castellon Gravel Race",
       "date": "Sunday 21 Feb 2027",
       "locationText": "Llucena del Cid, ES",
@@ -62,8 +56,7 @@
       "lon": -0.2743436
     },
     {
-      "id": "2027-windhoek",
-      "season": "2027",
+      "id": "x-windhoek",
       "name": "Khomas100",
       "date": "Saturday 06 Mar 2027",
       "locationText": "Windhoek, NA",
@@ -72,8 +65,7 @@
       "lon": 17.0772739
     },
     {
-      "id": "2027-camboriu",
-      "season": "2027",
+      "id": "x-camboriu",
       "name": "Gravel Brazil",
       "date": "Sunday 07 Mar 2027",
       "locationText": "Camboriu, BR",
@@ -82,8 +74,7 @@
       "lon": -48.6535657
     },
     {
-      "id": "2027-elvas",
-      "season": "2027",
+      "id": "x-elvas",
       "name": "114 Gravel Race",
       "date": "Sunday 07 Mar 2027",
       "locationText": "Elvas (POR) – Badajoz (ESP), PT",
@@ -92,8 +83,7 @@
       "lon": -7.1663632
     },
     {
-      "id": "2027-turnhout",
-      "season": "2027",
+      "id": "x-turnhout",
       "name": "Kate Turnhout Gravel",
       "date": "Sunday 21 Mar 2027",
       "locationText": "Turnhout, BE",
@@ -102,8 +92,7 @@
       "lon": 4.9299924
     },
     {
-      "id": "2027-villa-cura-brochero",
-      "season": "2027",
+      "id": "x-villa-cura-brochero",
       "name": "Vuelta Altas Cumbres Gravel",
       "date": "Sunday 21 Mar 2027",
       "locationText": "Cura Brochero - Cordoba, AR",
@@ -112,8 +101,7 @@
       "lon": -64.1704134
     },
     {
-      "id": "2027-remich",
-      "season": "2027",
+      "id": "x-remich",
       "name": "Gravel Festival Remich",
       "date": "Sunday 11 Apr 2027",
       "locationText": "Remich, LU",
@@ -122,8 +110,7 @@
       "lon": 6.3676062
     },
     {
-      "id": "2027-veldamworthersee",
-      "season": "2027",
+      "id": "x-veldamworthersee",
       "name": "Wörthersee Gravel Race",
       "date": "Sunday 18 Apr 2027",
       "locationText": "Velden am Worthersee, AT",
@@ -132,8 +119,7 @@
       "lon": 14.0450583
     },
     {
-      "id": "2027-fayetteville",
-      "season": "2027",
+      "id": "x-fayetteville",
       "name": "Highlands Gravel Classic",
       "date": "Saturday 24 Apr 2027",
       "locationText": "Fayetteville-Goshen, US",
@@ -142,8 +128,7 @@
       "lon": -94.1574328
     },
     {
-      "id": "2027-kinnitty",
-      "season": "2027",
+      "id": "x-kinnitty",
       "name": "Gravel Ride Series Ireland",
       "date": "Sunday 25 Apr 2027",
       "locationText": "Kinnitty, IE",
@@ -152,8 +137,7 @@
       "lon": -7.7204515
     },
     {
-      "id": "2027-arco",
-      "season": "2027",
+      "id": "x-arco",
       "name": "Garda Trentino Gravel",
       "date": "Sunday 02 May 2027",
       "locationText": "Arco, IT",
@@ -162,8 +146,7 @@
       "lon": 10.9171966
     },
     {
-      "id": "2027-valkenburg",
-      "season": "2027",
+      "id": "x-valkenburg",
       "name": "Marly Grav Race",
       "date": "Sunday 09 May 2027",
       "locationText": "Valkenburg, NL",
@@ -172,8 +155,7 @@
       "lon": 5.8312518
     },
     {
-      "id": "2027-seven",
-      "season": "2027",
+      "id": "x-seven",
       "name": "Seven",
       "date": "Saturday 15 May 2027",
       "locationText": "Nannup, WA, AU",
@@ -182,8 +164,7 @@
       "lon": 115.6731528
     },
     {
-      "id": "2027-hlinsko",
-      "season": "2027",
+      "id": "x-hlinsko",
       "name": "Gravel Tour Hlinsko",
       "date": "Saturday 15 May 2027",
       "locationText": "Hlinsko, CZ",
@@ -192,8 +173,7 @@
       "lon": 15.907339
     },
     {
-      "id": "2027-galloway",
-      "season": "2027",
+      "id": "x-galloway",
       "name": "The Gralloch",
       "date": "Saturday 15 May 2027",
       "locationText": "Gatehouse of Fleet (Scotland), GB",
@@ -202,8 +182,7 @@
       "lon": -4.1824606
     },
     {
-      "id": "2027-cedar-city",
-      "season": "2027",
+      "id": "x-cedar-city",
       "name": "Belgian Waffle Ride Utah",
       "date": "Saturday 15 May 2027",
       "locationText": "Cedar City, UT, US",
@@ -212,8 +191,7 @@
       "lon": -113.061827
     },
     {
-      "id": "2027-gravel-adventure",
-      "season": "2027",
+      "id": "x-gravel-adventure",
       "name": "Gravel Adventure",
       "date": "Saturday 22 May 2027",
       "locationText": "Szklarska Poreba - Jakuszyce, PL",
@@ -222,8 +200,7 @@
       "lon": 15.4295162
     },
     {
-      "id": "2027-3rides",
-      "season": "2027",
+      "id": "x-3rides",
       "name": "3RIDES Gravel Südheide",
       "date": "Sunday 30 May 2027",
       "locationText": "Hermannsburg, DE",
@@ -232,8 +209,7 @@
       "lon": 10.086811
     },
     {
-      "id": "2027-ruthin",
-      "season": "2027",
+      "id": "x-ruthin",
       "name": "Graean Cymru",
       "date": "Saturday 05 Jun 2027 - 06 Jun 2027",
       "locationText": "Llyn Brenig (Ruthin - Wales), GB",
@@ -242,8 +218,7 @@
       "lon": -3.5287878
     },
     {
-      "id": "2027-dronninglund",
-      "season": "2027",
+      "id": "x-dronninglund",
       "name": "The Wolf",
       "date": "Saturday 12 Jun 2027",
       "locationText": "Dronninglund, DK",
@@ -252,8 +227,7 @@
       "lon": 10.2900877
     },
     {
-      "id": "2027-naivasha",
-      "season": "2027",
+      "id": "x-naivasha",
       "name": "Safari Gravel Race",
       "date": "Saturday 12 Jun 2027",
       "locationText": "Hell’s Gate, Naivasha, KE",
@@ -262,8 +236,7 @@
       "lon": 36.3188478
     },
     {
-      "id": "2027-millau",
-      "season": "2027",
+      "id": "x-millau",
       "name": "Wish One Millau Grands Causses",
       "date": "Sunday 13 Jun 2027",
       "locationText": "Millau, FR",
@@ -272,8 +245,7 @@
       "lon": 3.0777594
     },
     {
-      "id": "2027-derby",
-      "season": "2027",
+      "id": "x-derby",
       "name": "The Devils Cardigan",
       "date": "Saturday 19 Jun 2027",
       "locationText": "Derby (TAS), AU",
@@ -282,8 +254,7 @@
       "lon": 147.8009475
     },
     {
-      "id": "2027-vianden",
-      "season": "2027",
+      "id": "x-vianden",
       "name": "Eislek Gravel Luxembourg",
       "date": "Sunday 20 Jun 2027",
       "locationText": "Vianden, LU",
@@ -292,16 +263,14 @@
       "lon": 6.1996446
     },
     {
-      "id": "2027-ulaanbatar",
-      "season": "2027",
+      "id": "x-ulaanbatar",
       "name": "Chinggis Khaan Gravel Mongolia",
       "date": "Saturday 26 Jun 2027",
       "locationText": "Ulaanbatar, MN",
       "link": "https://ucigravelworldseries.com/en/ulaanbatar/"
     },
     {
-      "id": "2027-wakefield",
-      "season": "2027",
+      "id": "x-wakefield",
       "name": "OG Classique",
       "date": "Saturday 26 Jun 2027",
       "locationText": "Wakefield, QC, CA",
@@ -310,8 +279,7 @@
       "lon": -75.92926
     },
     {
-      "id": "2027-singen",
-      "season": "2027",
+      "id": "x-singen",
       "name": "Hegau Gravel Festival",
       "date": "Sunday 04 Jul 2027",
       "locationText": "Singen, DE",
@@ -320,8 +288,7 @@
       "lon": 8.8348709
     },
     {
-      "id": "2027-yakurai",
-      "season": "2027",
+      "id": "x-yakurai",
       "name": "HYSK Gravel Classic Yakurai",
       "date": "Saturday 10 Jul 2027",
       "locationText": "Kami Town, JP",
@@ -330,8 +297,7 @@
       "lon": 134.5946985
     },
     {
-      "id": "2027-villars",
-      "season": "2027",
+      "id": "x-villars",
       "name": "The Majestics Gravel",
       "date": "Sunday 11 Jul 2027",
       "locationText": "Villars-sur-Ollon, CH",
@@ -340,16 +306,14 @@
       "lon": 7.055331
     },
     {
-      "id": "2027-bolquere",
-      "season": "2027",
+      "id": "x-bolquere",
       "name": "Pyrénées Catalanes Gravel Tour",
       "date": "Saturday 17 Jul 2027",
       "locationText": "Bolqiere, FR",
       "link": "https://ucigravelworldseries.com/en/bolquere/"
     },
     {
-      "id": "2027-roden",
-      "season": "2027",
+      "id": "x-roden",
       "name": "Gravel One Fifty",
       "date": "Sunday 25 Jul 2027",
       "locationText": "Roden, NL",
@@ -358,8 +322,7 @@
       "lon": 6.4275196
     },
     {
-      "id": "2027-swellendam",
-      "season": "2027",
+      "id": "x-swellendam",
       "name": "Around the Pot",
       "date": "Saturday 31 Jul 2027",
       "locationText": "Swellendam, ZA",
@@ -368,8 +331,7 @@
       "lon": 20.441944
     },
     {
-      "id": "2027-lahti",
-      "season": "2027",
+      "id": "x-lahti",
       "name": "2027 UEC Gravel European Championships",
       "date": "Saturday 31 Jul 2027 - 01 Aug 2027",
       "locationText": "Lahti, FI",
@@ -378,8 +340,7 @@
       "lon": 25.6613418
     },
     {
-      "id": "2027-arteaga",
-      "season": "2027",
+      "id": "x-arteaga",
       "name": "Gravel Arteaga Mexico",
       "date": "Sunday 01 Aug 2027",
       "locationText": "Arteaga, Coahuila, MX",
@@ -388,8 +349,7 @@
       "lon": -100.6831723
     },
     {
-      "id": "2027-tukums",
-      "season": "2027",
+      "id": "x-tukums",
       "name": "Gravel Weekend",
       "date": "Saturday 07 Aug 2027",
       "locationText": "Tukums, LV",
@@ -398,8 +358,16 @@
       "lon": 23.1524528
     },
     {
-      "id": "2027-haute-savoie-2027",
-      "season": "2027",
+      "id": "x-halmstad",
+      "name": "Gravel Grit ’n Grind",
+      "date": "Saturday 14 Aug 2027",
+      "locationText": "Halmstad, SE",
+      "link": "https://ucigravelworldseries.com/en/halmstad/",
+      "lat": 56.6739826,
+      "lon": 12.8574827
+    },
+    {
+      "id": "x-haute-savoie-2027",
       "name": "UCI Gravel World Championships 2027",
       "date": "Thursday 26 Aug 2027 - 27 Aug 2027",
       "locationText": "Chätel, Haute Savoie, FR",
@@ -408,8 +376,7 @@
       "lon": 6.8412678
     },
     {
-      "id": "2028-0",
-      "season": "2028",
+      "id": "x-0",
       "name": "Lakeland",
       "date": "Saturday 11 Sep 2027",
       "locationText": "Silkeborg, DK",
@@ -418,8 +385,7 @@
       "lon": 9.5495141
     },
     {
-      "id": "2028-girona",
-      "season": "2028",
+      "id": "x-girona",
       "name": "Sea Otter Europe Girona",
       "date": "Saturday 18 Sep 2027",
       "locationText": "Girona, ES",
@@ -428,8 +394,7 @@
       "lon": 2.8199439
     },
     {
-      "id": "2028-olepaa-elva",
-      "season": "2028",
+      "id": "x-olepaa-elva",
       "name": "Tartu Rattamaraton",
       "date": "Saturday 18 Sep 2027",
       "locationText": "Otepää-Elva, EE",
@@ -438,8 +403,7 @@
       "lon": 26.4365612
     },
     {
-      "id": "2028-gravel-chile",
-      "season": "2028",
+      "id": "x-gravel-chile",
       "name": "Gravel Chile",
       "date": "Saturday 02 Oct 2027",
       "locationText": "Lago Ranco, Valdivia, Los Rios, CL",
@@ -448,8 +412,7 @@
       "lon": -73.2124513
     },
     {
-      "id": "2028-kate-leuven-gravel-2027",
-      "season": "2028",
+      "id": "x-kate-leuven-gravel-2027",
       "name": "Kate Leuven Gravel",
       "date": "Sunday 03 Oct 2027",
       "locationText": "Leuven, BE",
@@ -458,8 +421,7 @@
       "lon": 4.7011675
     },
     {
-      "id": "2028-5",
-      "season": "2028",
+      "id": "x-5",
       "name": "Volcanos Gravel Haikou",
       "date": "Sunday 07 Nov 2027",
       "locationText": "Haikou, CN",
@@ -468,8 +430,7 @@
       "lon": 110.1956502
     },
     {
-      "id": "2028-marathon-2027",
-      "season": "2028",
+      "id": "x-marathon-2027",
       "name": "The Gravel of Marathon",
       "date": "Sunday 07 Nov 2027",
       "locationText": "Marathon (Attica), GR",
@@ -478,8 +439,7 @@
       "lon": 23.9616545
     },
     {
-      "id": "2028-ourique-2027",
-      "season": "2028",
+      "id": "x-ourique-2027",
       "name": "Alentejo Gravel",
       "date": "Sunday 07 Nov 2027",
       "locationText": "Ourique, PT",
@@ -488,8 +448,7 @@
       "lon": -8.2237262
     },
     {
-      "id": "2028-dustman-2027",
-      "season": "2028",
+      "id": "x-dustman-2027",
       "name": "Dustman",
       "date": "Saturday 13 Nov 2027",
       "locationText": "Kanchanaburi, TH",
@@ -498,8 +457,7 @@
       "lon": 99.2676727
     },
     {
-      "id": "2028-douglas",
-      "season": "2028",
+      "id": "x-douglas",
       "name": "Borderlands Gravel",
       "date": "Saturday 13 Nov 2027",
       "locationText": "Douglas, AZ, US",
